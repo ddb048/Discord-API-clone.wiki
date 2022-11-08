@@ -6,7 +6,10 @@ sessionUser: {
     lastName, 
     email, 
     profilePic
-    server: [serverIds]
+    servers: {
+    channelServer:[serverIds],
+    dmServer: [serverIds]
+  }
 }
 
 users: {
@@ -20,28 +23,45 @@ id,
     currentUser: [sessionUserId]
 }
 
-server: {
+channelServer: {
+   id:{
     id, 
     ownerId, 
-    name, 
-    imageUrl
-    serverChannels: [channelsIds]
+    serverName, 
+    imageUrl,
+    channels: [channelIds]
+    users: [userIds]
+}
 
+dmServers: {
+id: {
+    id,
+    serverName,
+    imageUrl,
+    isDm,
+    messages: [messageIds]
+  }
 }
 
 channels: {
-    id, topic, imageUrl,
+    id:{
+    id,
+    name,
+    description,
+    isVoice, 
+    imageUrl,
     messages: [messageIds]
     
 }
 messages: {
+ id:{
     id,
     userId,
     serverId,
-    channelId
-    dmId
+    channelId,
+    messageBody
+  }
 }
-
 dm: {
     id,
     userId1,
