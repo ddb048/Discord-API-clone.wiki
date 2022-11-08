@@ -1,4 +1,4 @@
-# Feature_List
+# Feature List
 * Servers
 * Channels within servers
 * Live Chat
