@@ -9,6 +9,17 @@ sessionUser: {
     server: [serverIds]
 }
 
+users: {
+id, 
+    username, 
+    firstName,
+    lastName, 
+    email, 
+    profilePic
+    server: [serverIds]
+    currentUser: [sessionUserId]
+}
+
 server: {
     id, 
     ownerId, 
