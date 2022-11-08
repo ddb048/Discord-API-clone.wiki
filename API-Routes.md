@@ -52,3 +52,19 @@ TBD
 ### Body:
 
 ```{ ‘firstname’: “john”, ‘lastname’:”Doe”, ‘email’: “fake-User@email.com”, ‘password’: “secret password” }```
+
+### Error Response:
+
+### Status code: 404
+
+### Body:
+
+```{ ‘Message’: “Email is not valid”, ‘statusCode’:401}```
+
+```{ ‘Message’: “Username is not valid”, ‘statusCode’:401}```
+
+```{ ‘Message’: “First Name is required”, ‘statusCode’:401}```
+
+```{ ‘Message’: “Last Name is required”, ‘statusCode’:401}```
+
+```{ ‘Message’: “Birthdate is required”, ‘statusCode’:401}```
