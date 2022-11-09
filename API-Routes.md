@@ -1,555 +1,680 @@
 # Q-Cord
-# API BACKEND ROUTES:
+# API BACKEND ROUTES
 
 
-## USER ROUTES:
+# USER ROUTES:
 
 
-### Get the current user
+## Get the current user
 TBD
 
 
-# LOG IN A USER
+## LOG IN A USER
 
-* Require Auth:false
+  * Require Authentication: false
 
-## Request:
+### Request
 
   * Method: POST
 
   * URL: api/login
 
-### Request Body:
+  * Request body:
 
 ``` json
-{'credential': 'fake-User@email.com' , 'password': 'secret password'}
+{
+  "credential": "fake-User@email.com", 
+  "password": "secret password"
+}
 ```
 
-## Successful Response:
+### Successful Response:
 
   * Status code: 200
-
-### Response Body:
+  * Response body:
 
 ```json
-{"id": 1,"firstName": "John","lastName": "Smith","email": "john.smith@gmail.com","username": "JohnSmith","token": ""}
+{
+  "id": 1,
+  "firstName": "John",
+  "lastName": "Smith",
+  "email": "john.smith@gmail.com",
+  "username": "JohnSmith",
+  "token": ""
+}
 ```
 
 ### Error Response:
 
-### Status code: 404
+  * Status code: 404
 
-### Body:
+  * Response body:
 
 ```json
-{ ‘Message’: “Invalide credentials”, ‘statusCode’:401}
+{ 
+  "Message": "Invalid credentials",
+  "statusCode": 401
+}
 ```
 
 
-# SIGN UP A USER
+## SIGN UP A USER
 
-* Require Auth: false
+  * Require Authentication: false
 
 ### Request:
 
-### Method: POST
+  * Method: POST
 
-### URL: api/signup
+  * URL: api/signup
 
-### Body:
+  * Request body:
 
 ```json
-{ ‘firstname’: “john”, ‘lastname’:”Doe”, ‘email’: “fake-User@email.com”, ‘password’: “secret password” }
+{ 
+  "firstName": "john",
+  "lastName": "Doe",
+  "email": "fake-User@email.com",
+  "password": "secret password"
+}
 ```
 
 ### Error Response:
 
-### Status code: 404
+  * Status code: 404
 
-### Body:
+  * Response body:
 
 ```json
-{ ‘Message’: “Email is not valid”, ‘statusCode’:401}
+{
+  "Message": "Email is not valid",
+  "statusCode": 401
+}
 ```
 
 ```json
-{ ‘Message’: “Username is not valid”, ‘statusCode’:401}
+{ 
+  "Message": "Username is not valid",
+  "statusCode": 401
+}
 ```
 
 ```json
-{ ‘Message’: “First Name is required”, ‘statusCode’:401}
+{ 
+  "Message": "First Name is required",
+  "statusCode": 401
+}
 ```
 
 ```json
-{ ‘Message’: “Last Name is required”, ‘statusCode’:401}
+{ 
+  "Message": "Last Name is required",
+  "statusCode": 401
+}
 ```
 
 ```json
-{ ‘Message’: “Birthdate is required”, ‘statusCode’:401}
+{ 
+  "Message": "Birthdate is required",
+  "statusCode": 401
+}
 ```
 
-# SERVERS
+# SERVERS ROUTES
 
-# GET ALL SERVERS
-### this is for our discovery page
+## GET ALL SERVERS
+*this is for our discovery page*
 
-* Require Auth: false
+  * Require Authentication: false
 
-### Request:
+### Server Request:
 
-### Method: GET
+  * Method: GET
 
-### URL: api/servers
+  * URL: api/servers
+  * Request body: None
 
 ### Response Body:
 
 ```json
-{servers: [
-Name: Server Name,
-previewImage: Image Url,
-private: True or False,
-is_DM: True or False,
-ownerId: ownerId,
-numMembers: number of members
-]}
+{
+  "servers": [
+    "name": "Server Name",
+     "previewImage": "Image Url",
+     "private": "Boolean",
+     "is_DM": "Boolean",
+     "ownerId": "ownerId",
+     "numMembers": "number of members"
+  ]
+}
 ```
 
 ### Error Response:
 
-### Status code: 404
+  * Status code: 404
 
-### Response Body:
+  * Response body:
 
 ``` json
-{Message: No Servers Found, StatusCode: 404}
-```
-
-#  GET ALL SERVER BY USER
-
-* Require Auth: true
-
-### Request:
-
-### Method: GET
-
-### URL: api/servers/:userId
-
-### Response Body:
-
-```json
-{servers: [
-Name: Server Name,
-previewImage: Image Url,
-private: True or False,
-is_DM: True or False,
-ownerId: ownerId,
-numMembers: number of members
-]}
-```
-
-### Error Response:
-
-### Status code: 404
-
-### Response Body:
-
-```json
-{Message: No Servers Found, StatusCode: 404}
-```
-
-# CREATE A SERVER
-
-* Require Auth: true
-
-### Request:
-
-```json
 {
-name: Server Name (Not Null),
-PreviewImage: url,
-Private: True or False,
-is_DM: True or False,
-OwnerId: CurrentUserId,
+  "Message": "No Servers Found",
+  "StatusCode": 404
 }
 ```
 
-### Method: POST
+## GET ALL SERVER BY USER
 
-### URL: api/servers/:userId
+ * Require Authentication: true
 
-### Response Body:
+### Request:
+
+ * Method: GET
+
+ * URL: api/servers/:userId
+ * Request body: none
+
+### Successful Response:
 
 ```json
 {
-id: serverId,
-name: serverName,
-previewImage: imageUrl,
-private: True or False,
-is_DM: True or False,
-ownerId: ownerId,
-createdAt: DATETIME timestamp,
-updatedAt: DATETIME timestamp
+  "servers": [
+   "Name": "Server Name",
+   "previewImage": "Image Url",
+   "private": "Boolean",
+   "is_DM": "Boolean",
+   "ownerId": "ownerId",
+   "numMembers": "number of members"
+  ]
 }
 ```
 
 ### Error Response:
 
-### Status code: 404
+  * Status code: 404
 
-### Response Body:
-
-```json
-{Message: That Server name is already being used, StatusCode: 401}
-```
-```json
-{Message: Name is required, StatusCode: 401}
-```
-```json
-{Message: Access Forbidden, StatusCode: 403}
-```
-# UPDATE A SERVER
-
-* Require Auth: true
-
-### Request:
+ * Response body:
 
 ```json
 {
-name: Server Name (Not Null),
-PreviewImage: url,
-Private: True or False,
-is_DM: True or False,
-OwnerId: CurrentUserId,
+  "Message": "No Servers Found",
+  "statusCode": 404
 }
 ```
 
-### Method: PUT
+## CREATE A SERVER
 
-### URL: api/servers/:userId
+ * Require Authentication: true
 
-### Response Body:
+### Request:
+  * Method: POST
+  * URL: api/servers/:userId
+  * Request body:
+```json
+{
+ "name": "Server Name (Not Null)",
+ "PreviewImage": "url",
+ "Private": "Boolean",
+ "is_DM": "Boolean",
+ "OwnerId": "CurrentUserId"
+}
+```
+
+### Successful Response:
 
 ```json
 {
-id: serverId,
-name: serverName,
-previewImage: imageUrl,
-private: True or False,
-is_DM: True or False,
-ownerId: ownerId,
-createdAt: DATETIME timestamp,
-updatedAt: DATETIME timestamp
+ "id": "serverId",
+ "name": "serverName",
+ "previewImage": "imageUrl",
+ "private": "Boolean",
+ "is_DM": "Boolean",
+ "ownerId": "ownerId",
+ "createdAt": "DATETIME timestamp",
+ "updatedAt": "DATETIME timestamp"
 }
 ```
 
 ### Error Response:
 
-### Status code: 404
+  * Status code: 404
 
-### Response Body:
+  * Response body:
 
 ```json
-{Message: That Server name is already being used, StatusCode: 401}
+{
+ "Message": "That Server name is already being used",
+ "StatusCode": 401
+}
 ```
 ```json
-{Message: Name is required, StatusCode: 401}
+{
+ "Message": "Name is required",
+ "StatusCode": 401
+}
 ```
 ```json
-{Message: Server could not be found, StatusCode: 404}
+{
+ "Message": "Access Forbidden",
+ "StatusCode": 403
+}
+```
+## UPDATE A SERVER
+
+  * Require Auth: true
+
+  * URL: api/servers/:userId
+
+  * Method: PUT
+
+  * Request body:
+```json
+{
+ "name": "Server Name (Not Null)",
+ "PreviewImage": "url",
+ "Private": "Boolean",
+ "is_DM": "Boolean",
+ "OwnerId": "CurrentUserId",
+}
+```
+
+### Successful Response:
+
+```json
+{
+ "id": "serverId",
+ "name": "serverName",
+ "previewImage": "imageUrl",
+ "private": "Boolean",
+ "is_DM": "Boolean",
+ "ownerId": "ownerId",
+ "createdAt": "DATETIME timestamp",
+ "updatedAt": "DATETIME timestamp"
+}
+```
+
+### Error Response:
+
+  * Status code: 404
+
+  * Response Body:
+
+```json
+{
+ "Message": "That Server name is already being used",
+ "StatusCode": 401
+}
 ```
 ```json
-{Message: Access Forbidden, StatusCode: 403}
+{
+ "Message": "Name is required", 
+ "StatusCode": 401
+}
 ```
-# DELETE A SERVER
+```json
+{
+ "Message": "Server could not be found",
+ "StatusCode": 404
+}
+```
+```json
+{
+ "Message": "Access Forbidden",
+ "StatusCode": 403
+}
+```
+## DELETE A SERVER
 
-* Require Auth: true
+  * Require Auth: true
+  * Method: DELETE
+  * URL: api/servers/:userId
+  * Request body: None
 
-### Request: None
-
-### Method: DELETE
-
-### URL: api/servers/:userId
-
-### Response Body:
+### Successful Response:
 
 ```json
 {Message: Server Successfully Deleted}
 ```
 
 ### Error Response:
+  * Status code: 404
 
-### Status code: 404
-
-### Response Body:
+  * Response Body:
 
 ```json
-{Message: Server could not be found, StatusCode: 404}
+{
+ "Message": "Server could not be found",
+ "StatusCode": 404
+}
 ```
 ```json
-{Message: Access Forbidden, StatusCode: 403}
+{
+ "Message": "Access Forbidden",
+ "StatusCode": 403
+}
 ```
 # CHANNELS
 
-# GET ALL CHANNELS
+## GET ALL CHANNELS
 
-* Require Auth: true
+  * Require Auth: true
 
-### Request: None
-
-### Method: GET
-
-### URL: api/channels/:serverId
-
-### Response Body:
-```json
-{channels:[
-{
-id: channelId,
-name: channelName,
-isVoice: True or False,
-description: channel Description,
-serverId: serverId
-}]
-}
-```
-
-### Error Response:
-
-### Status code: 404
-
-### Response Body:
-
-```json
-{Message: Server could not be found, StatusCode: 404}
-```
-```json
-{Message: Access Forbidden, StatusCode: 403}
-```
-
-```json
-{Message: Channel not found, StatusCode: 404}
-```
-
-# GET ONE CHANNEL
-
-* Require Auth: true
-
-### Request: None
-
-### Method: GET
-
-### URL: api/channels/:serverId/:channelId
-
-### Response Body:
-```json
-{
-id: channelId,
-name: channelName,
-isVoice: True or False,
-description: channel Description,
-serverId: serverId
-}
-```
-
-### Error Response:
-
-### Status code: 404
-
-### Response Body:
-
-```json
-{Message: Server could not be found, StatusCode: 404}
-```
-```json
-{Message: Access Forbidden, StatusCode: 403}
-```
-
-```json
-{Message: Channel not found, StatusCode: 404}
-```
-
-# CREATE A CHANNEL
-
-* Require Auth: true
-
-### Request:
-
-```json
-{
-name: channel name (not null),
-previewImage: url (nullable),
-isVoice: True or False,
-description: channel description (nullable)
-server_id: server Id
-}
-```
-
-### Method: POST
-
-### URL: api/channels/:serverId/:channelId
-
-### Response Body:
-```json
-{
-id: channelId,
-name: channelName,
-isVoice: True or False,
-description: channel Description,
-serverId: serverId,
-createdAt: DATETIME stamp,
-updatedAt: DATETIME stamp
-}
-```
-
-### Error Response:
-
-### Status code: 404
-
-### Response Body:
-
-```json
-{Message: Server could not be found, StatusCode: 404}
-```
-```json
-{Message: Access Forbidden, StatusCode: 403}
-```
-```json
-{Message: Name is required, StatusCode: 401}
-```
-
-# UPDATE A CHANNEL
-
-* Require Auth: true
-
-### Request:
-
-```json
-{
-name: channel name (not null),
-previewImage: url (nullable),
-isVoice: True or False,
-description: channel description (nullable)
-server_id: server Id
-}
-```
-
-### Method: PUT
-
-### URL: api/channels/:serverId/:channelId
-
-### Response Body:
-```json
-{
-id: channelId,
-name: channelName,
-isVoice: True or False,
-description: channel Description,
-serverId: serverId,
-createdAt: DATETIME stamp,
-updatedAt: DATETIME stamp
-}
-```
-
-### Error Response:
-
-### Status code: 404
-
-### Response Body:
-
-```json
-{Message: Server could not be found, StatusCode: 404}
-```
-```json
-{Message: Access Forbidden, StatusCode: 403}
-```
-```
-{Message: Name is required, StatusCode: 401}
-```
-
-# DELETE A CHANNEL
-
-* Require Auth: true
-
-### Request:
-None
-
-### Method: DELETE
-
-### URL: api/channels/:serverId/:channelId
-
-### Response Body:
-```json
-{Message: Channel Successfully Deleted, StatusCode: 302}
-```
-
-### Error Response:
-
-### Status code: 404
-
-### Response Body:
-
-```json
-{Message: Server could not be found, StatusCode: 404}
-```
-```json
-{Message: Access Forbidden, StatusCode: 403}
-```
-```json
-{Message: Channel could not be found, StatusCode: 404}
-```
-
-## MEMBERSHIPS
-
-### Get all Members of a Server specified by its id
-
-Returns the members of a server specified by its id.
-
-* Require Authentication: false
-* Request
   * Method: GET
-  * URL: /api/servers/:serverId/members
-  * Body: none
 
-* Successful Response: If you ARE the organizer or a co-host of the server. Shows
-  all members and their statuses.
+  * URL: api/channels/:serverId
+
+  * Request body: None
+
+### Successful Response:
+```json
+{
+ "channels": [
+  {
+   "id": "channelId",
+   "name": "channelName",
+   "isVoice": "Boolean",
+   "description": "Channel description",
+   "serverId": "serverId"
+   }
+ ]
+}
+```
+
+### Error Response:
+
+  * Status code: 404
+
+  * Response body:
+
+```json
+{
+ "Message": "Server could not be found",
+ "StatusCode": 404
+}
+```
+```json
+{
+ "Message": "Access Forbidden",
+ "StatusCode": 403
+}
+```
+
+```json
+{
+ "Message": "Channel not found",
+ "StatusCode": 404
+}
+```
+
+## GET ONE CHANNEL
+
+  * Require Auth: true
+
+  * Method: GET
+
+  * URL: api/channels/:serverId/:channelId
+
+  * Request body: None
+
+### Successful Response:
+```json
+{
+ "id": "channelId",
+ "name": "channelName",
+ "isVoice": "Boolean",
+ "description": "Channel description",
+ "serverId": "serverId"
+}
+```
+
+### Error Response:
+
+  * Status code: 404
+
+  * Response body:
+
+```json
+{
+ "Message": "Server could not be found",
+ "StatusCode": 404
+}
+```
+```json
+{
+ "Message": "Access Forbidden", 
+ "StatusCode": 403
+}
+```
+
+```json
+{
+ "Message": "Channel not found",
+ "StatusCode": 404
+}
+```
+
+## CREATE A CHANNEL
+
+  * Require Auth: true
+
+  * Method: POST
+
+  * URL: api/channels/:serverId/:channelId
+
+  * Request body:
+
+```json
+{
+ "name": "channel name (not null)",
+ "previewImage": "url (nullable)",
+ "isVoice": "Boolean",
+ "description": "Channel description (nullable)"
+ "server_id": "serverId"
+}
+```
+
+
+### Successful Response:
+```json
+{
+ "id": "channelId",
+ "name": "channelName",
+ "isVoice": "Boolean",
+ "description": "Channel description",
+ "serverId": "serverId",
+ "createdAt": "DATETIME stamp",
+ "updatedAt": "DATETIME stamp"
+}
+```
+
+### Error Response:
+
+  * Status code: 404
+
+  * Response body:
+
+```json
+{
+ "Message": "Server could not be found",
+ "StatusCode": 404
+}
+```
+```json
+{
+ "Message": "Access Forbidden",
+ "StatusCode": 403
+}
+```
+```json
+{
+ "Message": "Name is required",
+ "StatusCode": 401
+}
+```
+
+## UPDATE A CHANNEL
+
+  * Require Auth: true
+
+  * Method: PUT
+
+  * URL: api/channels/:serverId/:channelId
+
+  * Request body:
+
+```json
+{
+ "name": "channel name (not null)",
+ "previewImage": "url (nullable)",
+ "isVoice": "Boolean",
+ "description": "Channel description (nullable)"
+ "serverId": "serverId"
+}
+```
+
+### Successful Response:
+```json
+{
+ "id": "channelId",
+ "name": "channelName",
+ "isVoice": "Boolean",
+ "description": "Channel description",
+ "serverId": "serverId",
+ "createdAt": "DATETIME stamp",
+ "updatedAt": "DATETIME stamp"
+}
+```
+
+### Error Response:
+
+  * Status code: 404
+
+### Successful Response:
+
+```json
+{
+ "Message": "Server could not be found",
+ "StatusCode": 404
+}
+```
+```json
+{
+ "Message": "Access Forbidden",
+ "StatusCode": 403
+}
+```
+```
+{
+ "Message": "Name is required",
+ "StatusCode": 401
+}
+```
+
+## DELETE A CHANNEL
+
+  * Require Auth: true
+
+  * Method: DELETE
+
+  * URL: api/channels/:serverId/:channelId
+
+  * Request body: None
+
+### Successful Response:
+```json
+{
+ "Message": "Channel Successfully Deleted",
+ "StatusCode": 302
+}
+```
+
+### Error Response:
+
+  * Status code: 404
+
+  * Response body:
+
+```json
+{
+ "Message": "Server could not be found",
+ "StatusCode": 404
+}
+```
+```json
+{
+ "Message": "Access Forbidden", 
+ "StatusCode": 403
+}
+```
+```json
+{
+ "Message": "Channel could not be found",
+ "StatusCode": 404
+}
+```
+
+# MEMBERSHIPS
+
+## Get all Members of a Server specified by its id
+
+*Returns the members of a server specified by its id.*
+
+  * Require Authentication: false
+### Request
+  * Method: GET
+
+  * URL: /api/servers/:serverId/members
+
+  * Request body: none
+
+* Successful Response: 
+*If you ARE the owner of the server. Shows all members in your server, as well as members with a status of 'pending'.*
   * Status Code: 200
   * Headers:
     * Content-Type: application/json
-  * Body:
+  * Response body:
 
     ```json
     {
       "Members": [
         {
-          "id": 2,
-          "firstName": "Clark",
-          "lastName": "Adams",
+          "id": "memberId",
+          "firstName": "first name",
+          "lastName": "last name",
           "Membership": {
-            "status": "co-host"
+            "membershipId": "membershipId",
+            "serverName": "server name",
+            "role": "role name",
+            "status": "current, pending, or admin"
           },
         },
         {
-          "id": 3,
-          "firstName": "John",
-          "lastName": "Smith",
+          "id": "memberId",
+          "firstName": "first name",
+          "lastName": "last name",
           "Membership": {
-            "status": "member"
+            "membershipId": "membershipId",
+            "serverName": "server name",
+            "role": "role name",
+            "status": "current, pending, or admin"
           },
         },
         {
-          "id": 4,
-          "firstName": "Jane",
-          "lastName": "Doe",
+          "id": "memberId",
+          "firstName": "first name",
+          "lastName": "last name",
           "Membership": {
-            "status": "pending"
+            "membershipId": "membershipId",
+            "serverName": "server name",
+            "role": "role name",
+            "status": "current, pending, or admin"
           },
         },
       ]
     }
     ```
 
-* Successful Response: If you ARE NOT the organizer of the server. Shows only
-  members that don't have a status of "pending".
+* Successful Response: 
+*If you ARE NOT the owner of the server. Shows admin, current members of the servers, and their roles.*
   * Status Code: 200
   * Headers:
     * Content-Type: application/json
@@ -559,11 +684,13 @@ Returns the members of a server specified by its id.
     {
       "Members": [
         {
-          "id": 2,
+          "id": "memberId",
           "firstName": "Clark",
           "lastName": "Adams",
           "Membership": {
-            "status": "co-host"
+            "membershipId: "membershipId",
+            "serverName": "server name",
+            "role": "role name"
           },
         },
         {
@@ -571,7 +698,9 @@ Returns the members of a server specified by its id.
           "firstName": "John",
           "lastName": "Smith",
           "Membership": {
-            "status": "member"
+            "membershipId: "membershipId",
+            "serverName": "server name",
+            "role": "role name"
           },
         },
       ]
