@@ -1,2 +1,2 @@
-Welcome to the Discord-API-clone wiki!
+# Welcome to the Discord-API-clone wiki!
 
