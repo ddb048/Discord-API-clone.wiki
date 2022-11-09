@@ -4,10 +4,30 @@
 
 # USER ROUTES:
 
-
 ## Get the current user
-TBD
+Returns the information about the current user that is logged in.
 
+* Require Authentication: true
+### Request
+  * Method: GET
+  * URL: /login
+  * Body: none
+
+### Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": "userId",
+      "firstName": "John",
+      "lastName": "Smith",
+      "email": "john.smith@gmail.com",
+      "username": "JohnSmith"
+    }
+    ```
 
 ## LOG IN A USER
 
@@ -46,7 +66,7 @@ TBD
 
 ### Error Response:
 
-  * Status code: 404
+  * Status code: 401
 
   * Response body:
 
