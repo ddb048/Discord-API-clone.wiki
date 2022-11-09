@@ -163,6 +163,9 @@ updatedAt: DATETIME timestamp
 ```
 {Message: Name is required, StatusCode: 401}
 ```
+```
+{Message: Access Forbidden, StatusCode: 403}
+```
 # UPDATE A SERVER
 
 * Require Auth: true
@@ -212,4 +215,35 @@ updatedAt: DATETIME timestamp
 ```
 ```
 {Message: Server could not be found, StatusCode: 404}
+```
+```
+{Message: Access Forbidden, StatusCode: 403}
+```
+# DELETE A SERVER
+
+* Require Auth: true
+
+### Request: None
+
+### Method: DELETE
+
+### URL: api/servers/:userId
+
+### Response Body:
+
+```
+{Message: Server Successfully Deleted}
+```
+
+### Error Response:
+
+### Status code: 404
+
+### Response Body:
+
+```
+{Message: Server could not be found, StatusCode: 404}
+```
+```
+{Message: Access Forbidden, StatusCode: 403}
 ```
