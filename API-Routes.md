@@ -16,7 +16,7 @@ TBD
 
 ### Method: POST
 
-### URL: /login
+### URL: api/login
 
 ### Body:
 
@@ -47,7 +47,7 @@ TBD
 
 ### Method: POST
 
-### URL: /signup
+### URL: api/signup
 
 ### Body:
 
@@ -68,3 +68,88 @@ TBD
 ```{ ‘Message’: “Last Name is required”, ‘statusCode’:401}```
 
 ```{ ‘Message’: “Birthdate is required”, ‘statusCode’:401}```
+
+# SERVERS
+
+# GET ALL SERVERS
+### this is for our discovery page
+
+* Require Auth: false
+
+### Request:
+
+### Method: GET
+
+### URL: api/servers
+
+### Response Body:
+
+```{servers: [channelServers]}```
+
+### Error Response:
+
+### Status code: 404
+
+### Response Body:
+
+``` {Message: No Servers Found, StatusCode: 404}```
+
+#  GET ALL SERVER BY USER
+
+* Require Auth: true
+
+### Request:
+
+### Method: GET
+
+### URL: api/servers/:userId
+
+### Response Body:
+
+```{servers: [channelServers]}```
+
+### Error Response:
+
+### Status code: 404
+
+### Response Body:
+
+``` {Message: No Servers Found, StatusCode: 404}```
+
+# CREATE A SERVER
+
+* Require Auth: true
+
+### Request:
+
+```{
+name: Server Name (Not Null),
+PreviewImage: url,
+Private: True or False,
+is_DM: True or False,
+OwnerId: CurrentUserId,
+}```
+
+### Method: POST
+
+### URL: api/servers/:userId
+
+### Response Body:
+
+```{
+id: serverId,
+name: serverName,
+previewImage: imageUrl,
+private: True or False,
+is_DM: True or False,
+ownerId: ownerId,
+createdAt: DATETIME timestamp,
+updatedAt: DATETIME timestamp
+}
+```
+
+### Error Response:
+
+### Status code: 404
+
+### Response Body:
