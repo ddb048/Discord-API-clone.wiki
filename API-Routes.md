@@ -247,3 +247,26 @@ updatedAt: DATETIME timestamp
 ```
 {Message: Access Forbidden, StatusCode: 403}
 ```
+# CHANNELS
+
+# GET ALL CHANNELS
+
+* Require Auth: true
+
+### Request: None
+
+### Method: DELETE
+
+### URL: api/servers/:userId
+
+### Response Body:
+
+```
+{Message: Server Successfully Deleted}
+```
+
+### Error Response:
+
+### Status code: 404
+
+### Response Body:
