@@ -127,7 +127,7 @@ TBD
 
   * Require Authentication: false
 
-### Server Request:
+### Request:
 
   * Method: GET
 
