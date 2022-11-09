@@ -122,7 +122,8 @@ TBD
 
 ### Request:
 
-```{
+```
+{
 name: Server Name (Not Null),
 PreviewImage: url,
 Private: True or False,
