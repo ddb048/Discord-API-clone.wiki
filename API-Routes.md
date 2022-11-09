@@ -156,3 +156,60 @@ updatedAt: DATETIME timestamp
 ### Status code: 404
 
 ### Response Body:
+
+```
+{Message: That Server name is already being used, StatusCode: 401}
+```
+```
+{Message: Name is required, StatusCode: 401}
+```
+# UPDATE A SERVER
+
+* Require Auth: true
+
+### Request:
+
+```
+{
+name: Server Name (Not Null),
+PreviewImage: url,
+Private: True or False,
+is_DM: True or False,
+OwnerId: CurrentUserId,
+}
+```
+
+### Method: PUT
+
+### URL: api/servers/:userId
+
+### Response Body:
+
+```
+{
+id: serverId,
+name: serverName,
+previewImage: imageUrl,
+private: True or False,
+is_DM: True or False,
+ownerId: ownerId,
+createdAt: DATETIME timestamp,
+updatedAt: DATETIME timestamp
+}
+```
+
+### Error Response:
+
+### Status code: 404
+
+### Response Body:
+
+```
+{Message: That Server name is already being used, StatusCode: 401}
+```
+```
+{Message: Name is required, StatusCode: 401}
+```
+```
+{Message: Server could not be found, StatusCode: 404}
+```
