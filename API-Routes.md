@@ -128,7 +128,8 @@ PreviewImage: url,
 Private: True or False,
 is_DM: True or False,
 OwnerId: CurrentUserId,
-}```
+}
+```
 
 ### Method: POST
 
@@ -136,7 +137,8 @@ OwnerId: CurrentUserId,
 
 ### Response Body:
 
-```{
+```
+{
 id: serverId,
 name: serverName,
 previewImage: imageUrl,
