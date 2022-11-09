@@ -1,4 +1,4 @@
-# Welcome to the Discord-API-clone wiki!
+# Welcome to the Q-Cord wiki!
 
 
 # [API Routes](https://github.com/ddb048/Discord-API-clone/wiki/API-Routes)
