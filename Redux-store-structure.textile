@@ -1,4 +1,5 @@
-```store = {
+```
+store = {
 sessionUser: {
     id, 
     username, 
@@ -23,7 +24,7 @@ id,
     currentUser: [sessionUserId]
 }
 
-channelServer: {
+channelServers: {
    id:{
     id, 
     owner: {owner details}, 
@@ -63,6 +64,12 @@ messages: {
   }
 }
 
+AllMembers: {
+members: [
+{member_data}]
+pending:[
+{pendingMember_data}]
+owner: {owner_data}
 }
 
 
