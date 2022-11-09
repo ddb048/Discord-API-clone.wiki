@@ -84,7 +84,16 @@ TBD
 
 ### Response Body:
 
-```{servers: [channelServers]}```
+```
+{servers: [
+Name: Server Name,
+previewImage: Image Url,
+private: True or False,
+is_DM: True or False,
+ownerId: ownerId,
+numMembers: number of members
+]}
+```
 
 ### Error Response:
 
@@ -106,7 +115,16 @@ TBD
 
 ### Response Body:
 
-```{servers: [channelServers]}```
+```
+{servers: [
+Name: Server Name,
+previewImage: Image Url,
+private: True or False,
+is_DM: True or False,
+ownerId: ownerId,
+numMembers: number of members
+]}
+```
 
 ### Error Response:
 
@@ -255,14 +273,21 @@ updatedAt: DATETIME timestamp
 
 ### Request: None
 
-### Method: DELETE
+### Method: GET
 
-### URL: api/servers/:userId
+### URL: api/channels/:serverId
 
 ### Response Body:
-
 ```
-{Message: Server Successfully Deleted}
+{channels:[
+{
+id: channelId,
+name: channelName,
+isVoice: True or False,
+description: channel Description,
+serverId: serverId
+}]
+}
 ```
 
 ### Error Response:
@@ -270,3 +295,513 @@ updatedAt: DATETIME timestamp
 ### Status code: 404
 
 ### Response Body:
+
+```
+{Message: Server could not be found, StatusCode: 404}
+```
+```
+{Message: Access Forbidden, StatusCode: 403}
+```
+
+```
+{Message: Channel not found, StatusCode: 404}
+```
+
+# GET ONE CHANNEL
+
+* Require Auth: true
+
+### Request: None
+
+### Method: GET
+
+### URL: api/channels/:serverId/:channelId
+
+### Response Body:
+```
+
+{
+id: channelId,
+name: channelName,
+isVoice: True or False,
+description: channel Description,
+serverId: serverId
+}
+```
+
+### Error Response:
+
+### Status code: 404
+
+### Response Body:
+
+```
+{Message: Server could not be found, StatusCode: 404}
+```
+```
+{Message: Access Forbidden, StatusCode: 403}
+```
+
+```
+{Message: Channel not found, StatusCode: 404}
+```
+
+# CREATE A CHANNEL
+
+* Require Auth: true
+
+### Request:
+
+```
+{
+name: channel name (not null),
+previewImage: url (nullable),
+isVoice: True or False,
+description: channel description (nullable)
+server_id: server Id
+}
+```
+
+### Method: POST
+
+### URL: api/channels/:serverId/:channelId
+
+### Response Body:
+```
+{
+id: channelId,
+name: channelName,
+isVoice: True or False,
+description: channel Description,
+serverId: serverId,
+createdAt: DATETIME stamp,
+updatedAt: DATETIME stamp
+}
+```
+
+### Error Response:
+
+### Status code: 404
+
+### Response Body:
+
+```
+{Message: Server could not be found, StatusCode: 404}
+```
+```
+{Message: Access Forbidden, StatusCode: 403}
+```
+```
+{Message: Name is required, StatusCode: 401}
+```
+
+# UPDATE A CHANNEL
+
+* Require Auth: true
+
+### Request:
+
+```
+{
+name: channel name (not null),
+previewImage: url (nullable),
+isVoice: True or False,
+description: channel description (nullable)
+server_id: server Id
+}
+```
+
+### Method: PUT
+
+### URL: api/channels/:serverId/:channelId
+
+### Response Body:
+```
+{
+id: channelId,
+name: channelName,
+isVoice: True or False,
+description: channel Description,
+serverId: serverId,
+createdAt: DATETIME stamp,
+updatedAt: DATETIME stamp
+}
+```
+
+### Error Response:
+
+### Status code: 404
+
+### Response Body:
+
+```
+{Message: Server could not be found, StatusCode: 404}
+```
+```
+{Message: Access Forbidden, StatusCode: 403}
+```
+```
+{Message: Name is required, StatusCode: 401}
+```
+
+# DELETE A CHANNEL
+
+* Require Auth: true
+
+### Request:
+None
+
+### Method: DELETE
+
+### URL: api/channels/:serverId/:channelId
+
+### Response Body:
+```
+{Message: Channel Successfully Deleted, StatusCode: 302}
+```
+
+### Error Response:
+
+### Status code: 404
+
+### Response Body:
+
+```
+{Message: Server could not be found, StatusCode: 404}
+```
+```
+{Message: Access Forbidden, StatusCode: 403}
+```
+```
+{Message: Channel could not be found, StatusCode: 404}
+```
+
+## MEMBERSHIPS
+
+### Get all Members of a Server specified by its id
+
+Returns the members of a server specified by its id.
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/servers/:serverId/members
+  * Body: none
+
+* Successful Response: If you ARE the organizer or a co-host of the server. Shows
+  all members and their statuses.
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Members": [
+        {
+          "id": 2,
+          "firstName": "Clark",
+          "lastName": "Adams",
+          "Membership": {
+            "status": "co-host"
+          },
+        },
+        {
+          "id": 3,
+          "firstName": "John",
+          "lastName": "Smith",
+          "Membership": {
+            "status": "member"
+          },
+        },
+        {
+          "id": 4,
+          "firstName": "Jane",
+          "lastName": "Doe",
+          "Membership": {
+            "status": "pending"
+          },
+        },
+      ]
+    }
+    ```
+
+* Successful Response: If you ARE NOT the organizer of the server. Shows only
+  members that don't have a status of "pending".
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Members": [
+        {
+          "id": 2,
+          "firstName": "Clark",
+          "lastName": "Adams",
+          "Membership": {
+            "status": "co-host"
+          },
+        },
+        {
+          "id": 3,
+          "firstName": "John",
+          "lastName": "Smith",
+          "Membership": {
+            "status": "member"
+          },
+        },
+      ]
+    }
+    ```
+
+* Error response: Couldn't find a server with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Server couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Request a Membership for a Server based on the server's id
+
+Request a new membership for a server specified by id.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/servers/:serverId/membership
+  * Headers:
+    * Content-Type: application/json
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "memberId": 2,
+      "status": "pending"
+    }
+    ```
+
+* Error response: Couldn't find a Server with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Server couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+* Error response: Current User already has a pending membership
+  for the server
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Membership has already been requested",
+      "statusCode": 400
+    }
+    ```
+
+* Error response: Current User is already an accepted member of the server
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "User is already a member of the server",
+      "statusCode": 400
+    }
+    ```
+
+### Change the status of a membership for a server specified by id
+
+Change the status of a membership for a server specified by id.
+
+* Require Authentication: true
+* Require proper authorization:
+  * To change the status from "pending" to "member":
+    * Current User must already be the organizer or have a membership to the
+      server with the status of "co-host"
+  * To change the status from "member" to "co-host":
+    * Current User must already be the organizer
+* Request
+  * Method: PUT
+  * URL: /api/servers/:serverId/membership
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "memberId": 2,
+      "status": "member"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "serverId": 1,
+      "memberId": 2,
+      "status": "member"
+    }
+    ```
+
+* Error response: If changing the membership status to "pending".
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validations Error",
+      "statusCode": 400,
+      "errors": {
+        "status" : "Cannot change a membership status to pending"
+      }
+    }
+    ```
+
+* Error response: Couldn't find a User with the specified memberId
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "memberId": "User couldn't be found"
+      }
+    }
+    ```
+
+* Error response: Couldn't find a Server with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Server couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+* Error response: If membership does not exist
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Membership between the user and the server does not exits",
+      "statusCode": 404
+    }
+    ```
+
+### Delete membership to a server specified by id
+
+Delete a membership to a server specified by id.
+
+* Require Authentication: true
+* Require proper authorization: Current User must be the host of the server, or
+  the user whose membership is being deleted
+* Request
+  * Method: DELETE
+  * URL: /api/servers/:serverId/membership
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "memberId": 1
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted membership from server"
+    }
+    ```
+
+* Error response: Couldn't find a User with the specified memberId
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "memberId": "User couldn't be found"
+      }
+    }
+    ```
+
+* Error response: Couldn't find a Server with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Server couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+* Error response: Membership does not exist for this User
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Membership does not exist for this User",
+      "statusCode": 404
+    }
+    ```
