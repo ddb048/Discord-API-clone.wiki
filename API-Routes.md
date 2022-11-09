@@ -1,3 +1,4 @@
+# Q-Cord
 # API BACKEND ROUTES:
 
 
@@ -8,27 +9,31 @@
 TBD
 
 
-# LOGIN A USER
+# LOG IN A USER
 
 * Require Auth:false
 
-### Request:
+## Request:
 
-### Method: POST
+  * Method: POST
 
-### URL: api/login
+  * URL: api/login
 
-### Body:
+### Request Body:
 
-```{ ‘credential’: “fake-User@email.com” , ‘password’: “secret password”}```
+``` json
+{'credential': 'fake-User@email.com' , 'password': 'secret password'}
+```
 
-### Successful Response:
+## Successful Response:
 
-### Status code:200
+  * Status code: 200
 
-### Body:
+### Response Body:
 
-```{"id": 1,"firstName": "John","lastName": "Smith","email": "john.smith@gmail.com","username": "JohnSmith","token": ""}```
+```json
+{"id": 1,"firstName": "John","lastName": "Smith","email": "john.smith@gmail.com","username": "JohnSmith","token": ""}
+```
 
 ### Error Response:
 
@@ -36,7 +41,9 @@ TBD
 
 ### Body:
 
-```{ ‘Message’: “Invalide credentials”, ‘statusCode’:401}```
+```json
+{ ‘Message’: “Invalide credentials”, ‘statusCode’:401}
+```
 
 
 # SIGN UP A USER
@@ -51,7 +58,9 @@ TBD
 
 ### Body:
 
-```{ ‘firstname’: “john”, ‘lastname’:”Doe”, ‘email’: “fake-User@email.com”, ‘password’: “secret password” }```
+```json
+{ ‘firstname’: “john”, ‘lastname’:”Doe”, ‘email’: “fake-User@email.com”, ‘password’: “secret password” }
+```
 
 ### Error Response:
 
@@ -59,15 +68,25 @@ TBD
 
 ### Body:
 
-```{ ‘Message’: “Email is not valid”, ‘statusCode’:401}```
+```json
+{ ‘Message’: “Email is not valid”, ‘statusCode’:401}
+```
 
-```{ ‘Message’: “Username is not valid”, ‘statusCode’:401}```
+```json
+{ ‘Message’: “Username is not valid”, ‘statusCode’:401}
+```
 
-```{ ‘Message’: “First Name is required”, ‘statusCode’:401}```
+```json
+{ ‘Message’: “First Name is required”, ‘statusCode’:401}
+```
 
-```{ ‘Message’: “Last Name is required”, ‘statusCode’:401}```
+```json
+{ ‘Message’: “Last Name is required”, ‘statusCode’:401}
+```
 
-```{ ‘Message’: “Birthdate is required”, ‘statusCode’:401}```
+```json
+{ ‘Message’: “Birthdate is required”, ‘statusCode’:401}
+```
 
 # SERVERS
 
@@ -84,7 +103,7 @@ TBD
 
 ### Response Body:
 
-```
+```json
 {servers: [
 Name: Server Name,
 previewImage: Image Url,
@@ -101,7 +120,9 @@ numMembers: number of members
 
 ### Response Body:
 
-``` {Message: No Servers Found, StatusCode: 404}```
+``` json
+{Message: No Servers Found, StatusCode: 404}
+```
 
 #  GET ALL SERVER BY USER
 
@@ -115,7 +136,7 @@ numMembers: number of members
 
 ### Response Body:
 
-```
+```json
 {servers: [
 Name: Server Name,
 previewImage: Image Url,
@@ -132,7 +153,9 @@ numMembers: number of members
 
 ### Response Body:
 
-``` {Message: No Servers Found, StatusCode: 404}```
+```json
+{Message: No Servers Found, StatusCode: 404}
+```
 
 # CREATE A SERVER
 
@@ -140,7 +163,7 @@ numMembers: number of members
 
 ### Request:
 
-```
+```json
 {
 name: Server Name (Not Null),
 PreviewImage: url,
@@ -156,7 +179,7 @@ OwnerId: CurrentUserId,
 
 ### Response Body:
 
-```
+```json
 {
 id: serverId,
 name: serverName,
@@ -175,13 +198,13 @@ updatedAt: DATETIME timestamp
 
 ### Response Body:
 
-```
+```json
 {Message: That Server name is already being used, StatusCode: 401}
 ```
-```
+```json
 {Message: Name is required, StatusCode: 401}
 ```
-```
+```json
 {Message: Access Forbidden, StatusCode: 403}
 ```
 # UPDATE A SERVER
@@ -190,7 +213,7 @@ updatedAt: DATETIME timestamp
 
 ### Request:
 
-```
+```json
 {
 name: Server Name (Not Null),
 PreviewImage: url,
@@ -206,7 +229,7 @@ OwnerId: CurrentUserId,
 
 ### Response Body:
 
-```
+```json
 {
 id: serverId,
 name: serverName,
@@ -225,16 +248,16 @@ updatedAt: DATETIME timestamp
 
 ### Response Body:
 
-```
+```json
 {Message: That Server name is already being used, StatusCode: 401}
 ```
-```
+```json
 {Message: Name is required, StatusCode: 401}
 ```
-```
+```json
 {Message: Server could not be found, StatusCode: 404}
 ```
-```
+```json
 {Message: Access Forbidden, StatusCode: 403}
 ```
 # DELETE A SERVER
@@ -249,7 +272,7 @@ updatedAt: DATETIME timestamp
 
 ### Response Body:
 
-```
+```json
 {Message: Server Successfully Deleted}
 ```
 
@@ -259,10 +282,10 @@ updatedAt: DATETIME timestamp
 
 ### Response Body:
 
-```
+```json
 {Message: Server could not be found, StatusCode: 404}
 ```
-```
+```json
 {Message: Access Forbidden, StatusCode: 403}
 ```
 # CHANNELS
@@ -278,7 +301,7 @@ updatedAt: DATETIME timestamp
 ### URL: api/channels/:serverId
 
 ### Response Body:
-```
+```json
 {channels:[
 {
 id: channelId,
@@ -296,14 +319,14 @@ serverId: serverId
 
 ### Response Body:
 
-```
+```json
 {Message: Server could not be found, StatusCode: 404}
 ```
-```
+```json
 {Message: Access Forbidden, StatusCode: 403}
 ```
 
-```
+```json
 {Message: Channel not found, StatusCode: 404}
 ```
 
@@ -318,8 +341,7 @@ serverId: serverId
 ### URL: api/channels/:serverId/:channelId
 
 ### Response Body:
-```
-
+```json
 {
 id: channelId,
 name: channelName,
@@ -335,14 +357,14 @@ serverId: serverId
 
 ### Response Body:
 
-```
+```json
 {Message: Server could not be found, StatusCode: 404}
 ```
-```
+```json
 {Message: Access Forbidden, StatusCode: 403}
 ```
 
-```
+```json
 {Message: Channel not found, StatusCode: 404}
 ```
 
@@ -352,7 +374,7 @@ serverId: serverId
 
 ### Request:
 
-```
+```json
 {
 name: channel name (not null),
 previewImage: url (nullable),
@@ -367,7 +389,7 @@ server_id: server Id
 ### URL: api/channels/:serverId/:channelId
 
 ### Response Body:
-```
+```json
 {
 id: channelId,
 name: channelName,
@@ -385,13 +407,13 @@ updatedAt: DATETIME stamp
 
 ### Response Body:
 
-```
+```json
 {Message: Server could not be found, StatusCode: 404}
 ```
-```
+```json
 {Message: Access Forbidden, StatusCode: 403}
 ```
-```
+```json
 {Message: Name is required, StatusCode: 401}
 ```
 
@@ -401,7 +423,7 @@ updatedAt: DATETIME stamp
 
 ### Request:
 
-```
+```json
 {
 name: channel name (not null),
 previewImage: url (nullable),
@@ -416,7 +438,7 @@ server_id: server Id
 ### URL: api/channels/:serverId/:channelId
 
 ### Response Body:
-```
+```json
 {
 id: channelId,
 name: channelName,
@@ -434,10 +456,10 @@ updatedAt: DATETIME stamp
 
 ### Response Body:
 
-```
+```json
 {Message: Server could not be found, StatusCode: 404}
 ```
-```
+```json
 {Message: Access Forbidden, StatusCode: 403}
 ```
 ```
@@ -456,7 +478,7 @@ None
 ### URL: api/channels/:serverId/:channelId
 
 ### Response Body:
-```
+```json
 {Message: Channel Successfully Deleted, StatusCode: 302}
 ```
 
@@ -466,13 +488,13 @@ None
 
 ### Response Body:
 
-```
+```json
 {Message: Server could not be found, StatusCode: 404}
 ```
-```
+```json
 {Message: Access Forbidden, StatusCode: 403}
 ```
-```
+```json
 {Message: Channel could not be found, StatusCode: 404}
 ```
 
