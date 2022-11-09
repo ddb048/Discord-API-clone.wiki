@@ -665,12 +665,13 @@ TBD
     }
     ```
 
-* Successful Response: 
+### Successful Response: 
+
 *If you ARE NOT the owner of the server. Shows admin, current members of the servers, and their roles.*
   * Status Code: 200
   * Headers:
     * Content-Type: application/json
-  * Body:
+  * Response body:
 
     ```json
     {
@@ -695,11 +696,11 @@ TBD
     }
     ```
 
-* Error response: Couldn't find a server with the specified id
+### Error response: Couldn't find a server with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
-  * Body:
+  * Response body:
 
     ```json
     {
@@ -708,9 +709,9 @@ TBD
     }
     ```
 
-### Request a Membership for a Server based on the server's id
+## Request a Membership for a Server based on the server's id
 
-Request a new membership for a server specified by id.
+*Request a new membership for a server specified by id.*
 
 * Require Authentication: true
 * Request
@@ -773,9 +774,9 @@ Request a new membership for a server specified by id.
     }
     ```
 
-### Change the status of a membership for a server specified by id
+## Change the status of a membership for a server specified by id
 
-Change the status of a membership for a server specified by id.
+*Change the status of a membership for a server specified by id.*
 
 * Require Authentication: true
 * Require proper authorization:
@@ -784,7 +785,8 @@ Change the status of a membership for a server specified by id.
       server with the status of "co-host"
   * To change the status from "member" to "co-host":
     * Current User must already be the organizer
-* Request
+
+### Request
   * Method: PUT
   * URL: /api/servers/:serverId/membership
   * Headers:
@@ -798,7 +800,7 @@ Change the status of a membership for a server specified by id.
     }
     ```
 
-* Successful Response
+### Successful Response
   * Status Code: 200
   * Headers:
     * Content-Type: application/json
@@ -817,7 +819,7 @@ Change the status of a membership for a server specified by id.
   * Status Code: 400
   * Headers:
     * Content-Type: application/json
-  * Body:
+  * Response body:
 
     ```json
     {
@@ -871,14 +873,14 @@ Change the status of a membership for a server specified by id.
     }
     ```
 
-### Delete membership to a server specified by id
+## Delete membership to a server specified by id
 
-Delete a membership to a server specified by id.
+*Delete a membership to a server specified by id.*
 
 * Require Authentication: true
 * Require proper authorization: Current User must be the host of the server, or
   the user whose membership is being deleted
-* Request
+### Request
   * Method: DELETE
   * URL: /api/servers/:serverId/membership
   * Headers:
@@ -891,7 +893,7 @@ Delete a membership to a server specified by id.
     }
     ```
 
-* Successful Response
+### Successful Response
   * Status Code: 200
   * Headers:
     * Content-Type: application/json
