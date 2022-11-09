@@ -35,7 +35,7 @@ TBD
 
 ```json
 {
-  "id": 1,
+  "id": "userId",
   "firstName": "John",
   "lastName": "Smith",
   "email": "john.smith@gmail.com",
@@ -332,7 +332,10 @@ TBD
 ### Successful Response:
 
 ```json
-{Message: Server Successfully Deleted}
+{
+ "Message": "Server Successfully Deleted",
+ "StatusCode": 200
+}
 ```
 
 ### Error Response:
@@ -571,7 +574,7 @@ TBD
 
 ## DELETE A CHANNEL
 
-  * Require Auth: true
+  * Require Authentication: true
 
   * Method: DELETE
 
@@ -614,7 +617,7 @@ TBD
 
 # MEMBERSHIPS
 
-## Get all Members of a Server specified by its id
+## Get all Members of a Server specified by server id
 
 *Returns the members of a server specified by its id.*
 
@@ -626,7 +629,7 @@ TBD
 
   * Request body: none
 
-* Successful Response: 
+### Successful Response: 
 *If you ARE the owner of the server. Shows all members in your server, as well as members with a status of 'pending'.*
   * Status Code: 200
   * Headers:
@@ -641,10 +644,14 @@ TBD
           "firstName": "first name",
           "lastName": "last name",
           "Membership": {
-            "membershipId": "membershipId",
-            "serverName": "server name",
-            "role": "role name",
-            "status": "current, pending, or admin"
+            "role": "current, pending, or admin"
+          },
+        {
+          "id": "memberId",
+          "firstName": "first name",
+          "lastName": "last name",
+          "Membership": {
+            "role": "current, pending, or admin"
           },
         },
         {
@@ -652,23 +659,8 @@ TBD
           "firstName": "first name",
           "lastName": "last name",
           "Membership": {
-            "membershipId": "membershipId",
-            "serverName": "server name",
-            "role": "role name",
-            "status": "current, pending, or admin"
-          },
-        },
-        {
-          "id": "memberId",
-          "firstName": "first name",
-          "lastName": "last name",
-          "Membership": {
-            "membershipId": "membershipId",
-            "serverName": "server name",
-            "role": "role name",
-            "status": "current, pending, or admin"
-          },
-        },
+            "role": "current, pending, or admin"
+          }
       ]
     }
     ```
@@ -685,22 +677,18 @@ TBD
       "Members": [
         {
           "id": "memberId",
-          "firstName": "Clark",
-          "lastName": "Adams",
+          "firstName": "first name",
+          "lastName": "last name",
           "Membership": {
-            "membershipId: "membershipId",
-            "serverName": "server name",
-            "role": "role name"
+            "role": "owner, member, or pending"
           },
         },
         {
-          "id": 3,
-          "firstName": "John",
-          "lastName": "Smith",
+          "id": "userId",
+          "firstName": "first name",
+          "lastName": "last name",
           "Membership": {
-            "membershipId: "membershipId",
-            "serverName": "server name",
-            "role": "role name"
+            "role": "owner, member, or pending"
           },
         },
       ]
@@ -740,7 +728,7 @@ Request a new membership for a server specified by id.
 
     ```json
     {
-      "memberId": 2,
+      "memberId": "memberId",
       "status": "pending"
     }
     ```
