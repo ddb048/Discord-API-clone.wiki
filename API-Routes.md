@@ -22,10 +22,11 @@ Returns the information about the current user that is logged in.
     ```json
     {
       "id": "userId",
-      "firstName": "John",
-      "lastName": "Smith",
+      "first name": "John",
+      "last name": "Smith",
       "email": "john.smith@gmail.com",
-      "username": "JohnSmith"
+      "username": "JohnSmith",
+      "profile picture": "profile_pic_url"
     }
     ```
 
@@ -56,8 +57,8 @@ Returns the information about the current user that is logged in.
 ```json
 {
   "id": "userId",
-  "firstName": "John",
-  "lastName": "Smith",
+  "first name": "John",
+  "last name": "Smith",
   "email": "john.smith@gmail.com",
   "username": "JohnSmith",
   "token": ""
@@ -92,10 +93,12 @@ Returns the information about the current user that is logged in.
 
 ```json
 { 
-  "firstName": "john",
-  "lastName": "Doe",
+  "first name": "john",
+  "last name": "Doe",
   "email": "fake-User@email.com",
-  "password": "secret password"
+  "password": "secret password",
+  "username": "tester01",
+  "profile picture": "someurl.png"
 }
 ```
 
@@ -158,14 +161,23 @@ Returns the information about the current user that is logged in.
 
 ```json
 {
-  "servers": [
+  "servers": [{
+    "id": "Server Id"
     "name": "Server Name",
-     "previewImage": "Image Url",
+    "Server_description": "description of the server",
+     "preview_image": "Image Url",
      "private": "Boolean",
      "is_DM": "Boolean",
-     "ownerId": "ownerId",
-     "numMembers": "number of members"
-  ]
+     "owner_id": "ownerId",
+     "num_member": "number of members",
+    "created_at": "TIMESTAMP",
+    "updated_at": "TIMESTAMP",
+    "messages": [messages],
+    "mess_count": "number of messages",
+    "num_member": "number of members",
+    "members": [members],
+    "channels": [channels]
+  }]
 }
 ```
 
