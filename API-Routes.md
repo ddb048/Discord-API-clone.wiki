@@ -247,29 +247,29 @@ Returns the information about the current user that is logged in.
     "channels": [
         {
             "description": "General Chat",
-            "id": 33,
+            "id": channelId,
             "is_voice": false,
             "messages": [],
             "name": "General",
-            "server_id": 17
+            "server_id": serverId
         },
         {
             "description": "Welcome all new members",
-            "id": 34,
+            "id": channelId,
             "is_voice": false,
             "messages": [],
             "name": "Welcome",
-            "server_id": 17
+            "server_id": serverId
         }
     ],
     "created_at": "Mon, 21 Nov 2022 02:34:21 GMT",
-    "id": 17,
+    "id": serverId,
     "is_DM": true,
     "members": [
         {
             "joined": "Mon, 21 Nov 2022 02:34:21 GMT",
             "role": "Owner",
-            "server_id": 17,
+            "server_id": serverId,
             "user_id": "userId",
             "user_info": {
                 "email": "demo@aa.io",
@@ -281,11 +281,11 @@ Returns the information about the current user that is logged in.
             }
         }
     ],
-    "mess_count": 0,
+    "mess_count": number of messages,
     "messages": [],
     "name": "Server Name (Not Null)",
-    "num_member": 1,
-    "owner_id": 1,
+    "num_member": number of members,
+    "owner_id": ownerId,
     "preview_image": "url.png",
     "private": "Boolean",
     "updated_at": "Mon, 21 Nov 2022 02:34:21 GMT"
@@ -343,16 +343,16 @@ Returns the information about the current user that is logged in.
     "channels": [
         {
             "description": "General Chat",
-            "id": 33,
-            "is_voice": false,
+            "id": channelId,
+            "is_voice": "boolean",
             "messages": [],
             "name": "General",
             "server_id": serverId
         },
         {
             "description": "Welcome all new members",
-            "id": 34,
-            "is_voice": false,
+            "id": channelId,
+            "is_voice": "boolean",
             "messages": [],
             "name": "Welcome",
             "server_id": serverId
@@ -360,7 +360,7 @@ Returns the information about the current user that is logged in.
     ],
     "created_at": "Mon, 21 Nov 2022 02:34:21 GMT",
     "id": serverId,
-    "is_DM": true,
+    "is_DM": "Boolean",
     "members": [
         {
             "joined": "Mon, 21 Nov 2022 02:34:21 GMT",
@@ -377,10 +377,10 @@ Returns the information about the current user that is logged in.
             }
         }
     ],
-    "mess_count": messages count,
+    "mess_count": number of messages,
     "messages": [],
     "name": "Server Name (Not Null)",
-    "num_member": sum of members,
+    "num_member": number of members,
     "owner_id": ownerId,
     "preview_image": url.png,
     "private": "Boolean",
