@@ -43,10 +43,8 @@ Returns the information about the current user that is logged in.
   * Request body:
 
 ``` json
-{
-  "credential": "fake-User@email.com", 
-  "password": "secret password"
-}
+{"email":"demo@aa.io",
+"password":"password"}
 ```
 
 ### Successful Response:
@@ -56,12 +54,12 @@ Returns the information about the current user that is logged in.
 
 ```json
 {
-  "id": "userId",
-  "first name": "John",
-  "last name": "Smith",
-  "email": "john.smith@gmail.com",
-  "username": "JohnSmith",
-  "token": ""
+    "email": "demo@aa.io",
+    "first_name": "Demo",
+    "id": "userId",
+    "last_name": "Smith",
+    "profile_pic": "url.png",
+    "username": "Demo"
 }
 ```
 
@@ -117,31 +115,12 @@ Returns the information about the current user that is logged in.
 
 ```json
 { 
-  "Message": "Username is not valid",
+  "Message": "Username is already in use",
   "statusCode": 401
 }
 ```
 
-```json
-{ 
-  "Message": "First Name is required",
-  "statusCode": 401
-}
-```
 
-```json
-{ 
-  "Message": "Last Name is required",
-  "statusCode": 401
-}
-```
-
-```json
-{ 
-  "Message": "Birthdate is required",
-  "statusCode": 401
-}
-```
 
 # SERVERS ROUTES
 
@@ -194,7 +173,7 @@ Returns the information about the current user that is logged in.
 }
 ```
 
-## GET ALL SERVER BY USER
+## GET ALL SERVER BY CURRENT USER
 
  * Require Authentication: true
 
@@ -202,21 +181,30 @@ Returns the information about the current user that is logged in.
 
  * Method: GET
 
- * URL: api/servers/:userId
+ * URL: api/servers/@me
  * Request body: none
 
 ### Successful Response:
 
 ```json
 {
-  "servers": [
-   "Name": "Server Name",
-   "previewImage": "Image Url",
-   "private": "Boolean",
-   "is_DM": "Boolean",
-   "ownerId": "ownerId",
-   "numMembers": "number of members"
-  ]
+  "servers": [{
+    "id": "Server Id"
+    "name": "Server Name",
+    "Server_description": "description of the server",
+     "preview_image": "Image Url",
+     "private": "Boolean",
+     "is_DM": "Boolean",
+     "owner_id": "ownerId",
+     "num_member": "number of members",
+    "created_at": "TIMESTAMP",
+    "updated_at": "TIMESTAMP",
+    "messages": [messages],
+    "mess_count": "number of messages",
+    "num_member": "number of members",
+    "members": [members],
+    "channels": [channels]
+  }]
 }
 ```
 
@@ -239,7 +227,7 @@ Returns the information about the current user that is logged in.
 
 ### Request:
   * Method: POST
-  * URL: api/servers/:userId
+  * URL: api/servers/@me
   * Request body:
 ```json
 {
@@ -255,14 +243,52 @@ Returns the information about the current user that is logged in.
 
 ```json
 {
- "id": "serverId",
- "name": "serverName",
- "previewImage": "imageUrl",
- "private": "Boolean",
- "is_DM": "Boolean",
- "ownerId": "ownerId",
- "createdAt": "DATETIME timestamp",
- "updatedAt": "DATETIME timestamp"
+    "Server_description": null,
+    "channels": [
+        {
+            "description": "General Chat",
+            "id": 33,
+            "is_voice": false,
+            "messages": [],
+            "name": "General",
+            "server_id": 17
+        },
+        {
+            "description": "Welcome all new members",
+            "id": 34,
+            "is_voice": false,
+            "messages": [],
+            "name": "Welcome",
+            "server_id": 17
+        }
+    ],
+    "created_at": "Mon, 21 Nov 2022 02:34:21 GMT",
+    "id": 17,
+    "is_DM": true,
+    "members": [
+        {
+            "joined": "Mon, 21 Nov 2022 02:34:21 GMT",
+            "role": "Owner",
+            "server_id": 17,
+            "user_id": "userId",
+            "user_info": {
+                "email": "demo@aa.io",
+                "first_name": "Demo",
+                "id": "memberId",
+                "last_name": "Smith",
+                "profile_pic": "url.png",
+                "username": "Demo"
+            }
+        }
+    ],
+    "mess_count": 0,
+    "messages": [],
+    "name": "Server Name (Not Null)",
+    "num_member": 1,
+    "owner_id": 1,
+    "preview_image": "url.png",
+    "private": "Boolean",
+    "updated_at": "Mon, 21 Nov 2022 02:34:21 GMT"
 }
 ```
 
@@ -294,7 +320,7 @@ Returns the information about the current user that is logged in.
 
   * Require Auth: true
 
-  * URL: api/servers/:userId
+  * URL: api/servers/@me/:serverId
 
   * Method: PUT
 
@@ -313,14 +339,52 @@ Returns the information about the current user that is logged in.
 
 ```json
 {
- "id": "serverId",
- "name": "serverName",
- "previewImage": "imageUrl",
- "private": "Boolean",
- "is_DM": "Boolean",
- "ownerId": "ownerId",
- "createdAt": "DATETIME timestamp",
- "updatedAt": "DATETIME timestamp"
+    "Server_description": null,
+    "channels": [
+        {
+            "description": "General Chat",
+            "id": 33,
+            "is_voice": false,
+            "messages": [],
+            "name": "General",
+            "server_id": serverId
+        },
+        {
+            "description": "Welcome all new members",
+            "id": 34,
+            "is_voice": false,
+            "messages": [],
+            "name": "Welcome",
+            "server_id": serverId
+        }
+    ],
+    "created_at": "Mon, 21 Nov 2022 02:34:21 GMT",
+    "id": serverId,
+    "is_DM": true,
+    "members": [
+        {
+            "joined": "Mon, 21 Nov 2022 02:34:21 GMT",
+            "role": "Owner",
+            "server_id": serverId,
+            "user_id": userId,
+            "user_info": {
+                "email": "demo@aa.io",
+                "first_name": "Demo",
+                "id": userId,
+                "last_name": "Smith",
+                "profile_pic": "url.png",
+                "username": "Demo"
+            }
+        }
+    ],
+    "mess_count": messages count,
+    "messages": [],
+    "name": "Server Name (Not Null)",
+    "num_member": sum of members,
+    "owner_id": ownerId,
+    "preview_image": url.png,
+    "private": "Boolean",
+    "updated_at": "Mon, 21 Nov 2022 02:34:21 GMT"
 }
 ```
 
@@ -358,7 +422,7 @@ Returns the information about the current user that is logged in.
 
   * Require Auth: true
   * Method: DELETE
-  * URL: api/servers/:userId
+  * URL: api/servers/@me/:serverId
   * Request body: None
 
 ### Successful Response:
@@ -404,12 +468,13 @@ Returns the information about the current user that is logged in.
 {
  "channels": [
   {
-   "id": "channelId",
-   "name": "channelName",
-   "isVoice": "Boolean",
-   "description": "Channel description",
-   "serverId": "serverId"
-   }
+    "description": General,
+    "id": channelId,
+    "is_voice": "boolean",
+    "messages": [],
+    "name": "Server Name (Not Null)",
+    "server_id": serverId
+}
  ]
 }
 ```
@@ -446,7 +511,7 @@ Returns the information about the current user that is logged in.
 
   * Method: GET
 
-  * URL: api/channels/:serverId/:channelId
+  * URL: api/channels/:channelId
 
   * Request body: None
 
@@ -467,12 +532,7 @@ Returns the information about the current user that is logged in.
 
   * Response body:
 
-```json
-{
- "Message": "Server could not be found",
- "StatusCode": 404
-}
-```
+
 ```json
 {
  "Message": "Access Forbidden", 
@@ -493,7 +553,7 @@ Returns the information about the current user that is logged in.
 
   * Method: POST
 
-  * URL: api/channels/:serverId/:channelId
+  * URL: api/channels/:serverId/
 
   * Request body:
 
@@ -511,13 +571,12 @@ Returns the information about the current user that is logged in.
 ### Successful Response:
 ```json
 {
- "id": "channelId",
- "name": "channelName",
- "isVoice": "Boolean",
- "description": "Channel description",
- "serverId": "serverId",
- "createdAt": "DATETIME stamp",
- "updatedAt": "DATETIME stamp"
+    "description": "Channel description (nullable)",
+    "id": channelId,
+    "is_voice": "Boolean",
+    "messages": [],
+    "name": "channel name (not null)",
+    "server_id": serverId
 }
 ```
 
@@ -569,13 +628,12 @@ Returns the information about the current user that is logged in.
 ### Successful Response:
 ```json
 {
- "id": "channelId",
- "name": "channelName",
- "isVoice": "Boolean",
- "description": "Channel description",
- "serverId": "serverId",
- "createdAt": "DATETIME stamp",
- "updatedAt": "DATETIME stamp"
+    "description": "Channel description (nullable)",
+    "id": channelId,
+    "is_voice": "boolean",
+    "messages": [],
+    "name": "channel name (not null)",
+    "server_id": serverId
 }
 ```
 
@@ -585,12 +643,7 @@ Returns the information about the current user that is logged in.
 
 ### Successful Response:
 
-```json
-{
- "Message": "Server could not be found",
- "StatusCode": 404
-}
-```
+ 
 ```json
 {
  "Message": "Access Forbidden",
@@ -669,37 +722,37 @@ Returns the information about the current user that is logged in.
   * Response body:
 
     ```json
+    [
     {
-      "Members": [
-        {
-          "id": "memberId",
-          "firstName": "first name",
-          "lastName": "last name",
-          "Membership": {
-            "role": "current, pending, or admin"
-          },
-        {
-          "id": "memberId",
-          "firstName": "first name",
-          "lastName": "last name",
-          "Membership": {
-            "role": "current, pending, or admin"
-          },
-        },
-        {
-          "id": "memberId",
-          "firstName": "first name",
-          "lastName": "last name",
-          "Membership": {
-            "role": "current, pending, or admin"
-          }
-      ]
+        "email": "demo@aa.io",
+        "first_name": "Demo",
+        "id": memberId,
+        "last_name": "Smith",
+        "profile_pic": "url.png",
+        "username": "Demo"
+    },
+    {
+        "email": "lyda@aa.io",
+        "first_name": "Lyda",
+        "id": "memberId",
+        "last_name": "Rodriguez",
+        "profile_pic": "url.png",
+        "username": "Lyda"
+    },
+    {
+        "email": "bobbie@aa.io",
+        "first_name": "Bobbie",
+        "id": memberId,
+        "last_name": "Koss",
+        "profile_pic": "url.png",
+        "username": "Bobbie"
     }
+]
     ```
 
 ### Successful Response: 
 
-*If you ARE NOT the owner of the server. Shows admin, current members of the servers, and their roles.*
+*If you ARE NOT the owner of the server. Shows admin, current members of the servers, and their roles.* (a feature to be implemented in the future)
   * Status Code: 200
   * Headers:
     * Content-Type: application/json
@@ -741,7 +794,7 @@ Returns the information about the current user that is logged in.
     }
     ```
 
-## Request a Membership for a Server based on the server's id
+## Request a Membership for a Server based on the server's id (a feature to implement in the future)
 
 *Request a new membership for a server specified by id.*
 
@@ -806,7 +859,7 @@ Returns the information about the current user that is logged in.
     }
     ```
 
-## Change the status of a membership for a server specified by id
+## Change the status of a membership for a server specified by id (feature to be implemented in the future)
 
 *Change the status of a membership for a server specified by id.*
 
@@ -905,7 +958,7 @@ Returns the information about the current user that is logged in.
     }
     ```
 
-## Delete membership to a server specified by id
+## Delete membership to a server specified by id (feature to be implemented in the future)
 
 *Delete a membership to a server specified by id.*
 
