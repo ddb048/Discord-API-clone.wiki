@@ -1,5 +1,5 @@
 # Feature List
-* Servers
-* Channels within servers
-* Live Chat
-* Direct Messaging via private servers
+* Servers (FULL CRUD)
+* Channels within servers (FULL CRUD)
+* Live Chat (CREATE AND READ)
+* Direct Messaging via private servers (CREATE AND READ)
